@@ -69,8 +69,12 @@ public class AiService {
             return null;
         }
         try {
+            int currentYear = LocalDate.now().getYear();
+            LocalDate start = startDate != null ? startDate : LocalDate.of(currentYear, 1, 1);
+            LocalDate end = endDate != null ? endDate : LocalDate.of(currentYear, 12, 31);
+
             walletAccessService.findWalletWithAccess(user, walletId);
-            SummaryResponse summary = summaryService.summary(user, walletId, startDate, endDate);
+            SummaryResponse summary = summaryService.summary(user, walletId, start, end);
 
             StringBuilder aggregated = new StringBuilder();
             aggregated.append("Receitas: ").append(summary.getTotalIncome()).append("\n");
